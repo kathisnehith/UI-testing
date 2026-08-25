@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SampleDemo · CherryPy</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">SD</div>
+        <div class="brand-name">SampleDemo <span>· CherryPy</span></div>
+      </div>
+      <div class="topbar-right">
+        <nav class="nav">
+          <a href="/" class="active">Home</a>
+          {{ flowchart_nav }}
+          <a href="/about">About</a>
+          <a href="/api/stats">API</a>
+        </nav>
+        {{ user_nav }}
+      </div>
+    </header>
+
+    <section class="hero">
+      <h1>Welcome, {{ welcome_name }}</h1>
+      <p>
+        Signed in with Employee ID <strong>{{ employee_id }}</strong>.
+        This dashboard is served by CherryPy — live stats, a JSON API, and an interactive echo form.
+      </p>
+      {{ flowchart_button }}
+    </section>
+
+    <section class="panel">
+      <h2>Live stats</h2>
+      <p class="hint">Polled from <code>/api/stats</code> every 2 seconds.</p>
+      <div class="grid">
+        <div class="stat">
+          <div class="label">Uptime</div>
+          <div class="value ok" id="stat-uptime">—</div>
+        </div>
+        <div class="stat">
+          <div class="label">API requests</div>
+          <div class="value" id="stat-requests">—</div>
+        </div>
+        <div class="stat">
+          <div class="label">Messages</div>
+          <div class="value warn" id="stat-messages">—</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2>Echo form</h2>
+      <p class="hint">Posts JSON to <code>/api/echo</code> and stores a message.</p>
+      <form id="echo-form">
+        <div class="form-row">
+          <label>
+            Name
+            <input id="echo-name" name="name" type="text" placeholder="Ada" required maxlength="64" />
+          </label>
+          <label>
+            Note
+            <input id="echo-note" name="note" type="text" placeholder="Hello from CherryPy" maxlength="200" />
+          </label>
+          <button type="submit">Send</button>
+        </div>
+      </form>
+      <pre class="output" id="echo-output">Response will appear here.</pre>
+    </section>
+
+    <section class="panel">
+      <h2>Recent messages</h2>
+      <p class="hint">From in-memory store via <code>/api/messages</code>.</p>
+      <ul class="msg-list" id="message-list">
+        <li class="empty">Loading…</li>
+      </ul>
+      <div class="form-row" style="margin-top: 1rem;">
+        <button type="button" class="secondary" id="clear-messages">Clear messages</button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      Running locally · open <a href="http://127.0.0.1:8080">http://127.0.0.1:8080</a>
+    </footer>
+  </div>
+  <script src="/static/js/app.js"></script>
+</body>
+</html>

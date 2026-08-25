@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>revenue job · Flowchart</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="stylesheet" href="/static/css/flowchart.css" />
+</head>
+<body>
+  <div class="flow-page">
+    <header class="flow-header">
+      <div class="flow-header-top">
+        <div>
+          <a href="/" class="flow-back">← Back to home</a>
+          <div class="flow-title-row">
+            <h1>revenue job</h1>
+            <span class="edit-icon" title="Edit job name">✎</span>
+          </div>
+        </div>
+        <div class="flow-header-actions">
+          {{ user_nav }}
+          <button type="button" class="secondary">Run now</button>
+          <button type="button" class="secondary">Share</button>
+        </div>
+      </div>
+      <nav class="flow-tabs">
+        <a class="flow-tab active" href="#">Tasks</a>
+        <a class="flow-tab" href="#">Runs</a>
+        <a class="flow-tab" href="#">Deployments</a>
+        <a class="flow-tab" href="#">Permissions</a>
+      </nav>
+    </header>
+
+    <div class="flow-body">
+      <div class="flow-main">
+        <div class="flow-canvas-wrap" id="canvas-wrap">
+          <div class="flow-canvas" id="canvas">
+            <svg class="flow-edges" id="edges-svg"></svg>
+            <div id="nodes-layer"></div>
+          </div>
+          <button type="button" class="flow-add-task" id="add-task-btn">+ Add task</button>
+          <div class="flow-zoom">
+            <button type="button" id="zoom-in" title="Zoom in">+</button>
+            <button type="button" id="zoom-out" title="Zoom out">−</button>
+            <button type="button" id="zoom-fit" title="Fit to view">⊡</button>
+          </div>
+        </div>
+
+        <div class="flow-task-editor" id="task-editor">
+          <h3 id="editor-title">Task configuration</h3>
+          <div id="editor-empty" class="flow-empty-editor">Select a task node to edit its configuration.</div>
+          <form id="editor-form" style="display:none;">
+            <div class="flow-editor-grid">
+              <label>
+                Task name
+                <input type="text" id="edit-name" />
+              </label>
+              <label>
+                Type
+                <select id="edit-type">
+                  <option value="pipeline">Pipeline</option>
+                  <option value="condition">Condition</option>
+                  <option value="notebook">Notebook</option>
+                </select>
+              </label>
+              <label class="full" id="edit-pipeline-wrap">
+                Pipeline
+                <input type="text" id="edit-pipeline" />
+              </label>
+              <label class="full" id="edit-condition-wrap" style="display:none;">
+                Condition
+                <input type="text" id="edit-condition" />
+              </label>
+              <label class="full">
+                <span class="flow-checkbox-row">
+                  <input type="checkbox" id="edit-refresh" />
+                  Trigger a full refresh
+                </span>
+              </label>
+              <label class="full">
+                Depends on
+                <select id="edit-depends">
+                  <option value="">—</option>
+                </select>
+              </label>
+            </div>
+            <div class="flow-sidebar-item" style="margin-top:0.75rem;">
+              <button type="button" class="flow-link-btn">+ Add notifications</button>
+              ·
+              <button type="button" class="flow-link-btn">+ Add retries</button>
+              ·
+              <button type="button" class="flow-link-btn">+ Add metric thresholds</button>
+            </div>
+            <div class="flow-editor-actions">
+              <button type="button" class="secondary" id="editor-cancel">Cancel</button>
+              <button type="submit">Save task</button>
+            </div>
+          </form>
+        </div>
+      </div>
+
+      <aside class="flow-sidebar">
+        <section class="flow-sidebar-section">
+          <h4>Job details</h4>
+          <div class="flow-sidebar-item"><strong>Job ID:</strong> 123456789012345</div>
+          <div class="flow-sidebar-item"><strong>Creator:</strong> demo@example.com</div>
+          <div class="flow-sidebar-item"><strong>Lineage:</strong> <a href="#">View lineage</a></div>
+        </section>
+
+        <section class="flow-sidebar-section">
+          <h4>Schedules &amp; Triggers</h4>
+          <div class="flow-sidebar-card">
+            <p>Every day, next run at Dec 18, 2025, 06:41 AM</p>
+            <div class="card-actions">
+              <button type="button" class="secondary">Edit trigger</button>
+              <button type="button" class="secondary">⏸ Pause</button>
+              <button type="button" class="secondary">Delete</button>
+            </div>
+          </div>
+        </section>
+
+        <section class="flow-sidebar-section">
+          <h4>Job parameters</h4>
+          <div class="flow-sidebar-card">
+            <p style="color:var(--muted);font-size:0.8rem;">No job parameters are defined for this job</p>
+            <button type="button" class="secondary">Edit parameters</button>
+          </div>
+        </section>
+
+        <section class="flow-sidebar-section">
+          <h4>Compute</h4>
+          <div class="flow-sidebar-card">
+            <span class="flow-tag">Serverless</span>
+            <button type="button" class="secondary" style="margin-top:0.5rem;">Swap</button>
+          </div>
+        </section>
+      </aside>
+    </div>
+  </div>
+  <script src="/static/js/flowchart.js"></script>
+</body>
+</html>

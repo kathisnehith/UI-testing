@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign in · SampleDemo</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="stylesheet" href="/static/css/login.css" />
+</head>
+<body>
+  <div class="login-page">
+    <div class="login-card">
+      <div class="login-brand">
+        <div class="brand-mark">SD</div>
+        <div>
+          <h1>SampleDemo</h1>
+          <p>Employee sign in</p>
+        </div>
+      </div>
+
+      <form id="login-form" method="post" action="/login" novalidate>
+        <h2>Employee ID</h2>
+        <p class="hint">Enter your employee ID to sign in. No password required.</p>
+        <div class="login-field">
+          <label for="employee_id">Employee ID</label>
+          <input
+            class="employee-id"
+            id="employee_id"
+            name="employee_id"
+            type="text"
+            inputmode="numeric"
+            pattern="[0-9]+"
+            maxlength="6"
+            placeholder="XXXXXX"
+            autocomplete="username"
+            required
+          />
+        </div>
+        <div class="login-actions">
+          <button type="submit">Sign in</button>
+        </div>
+        <div class="login-error" id="login-error"></div>
+      </form>
+    </div>
+  </div>
+  <script src="/static/js/login.js"></script>
+</body>
+</html>

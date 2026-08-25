@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dashboard · SampleDemo</title>
+  <link rel="stylesheet" href="/static/css/style.css" />
+  <link rel="stylesheet" href="/static/css/dashboard.css" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="shell dashboard-shell">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark">SD</div>
+        <div class="brand-name">SampleDemo <span>· Dashboard</span></div>
+      </div>
+      <div class="topbar-right">
+        <nav class="nav">
+          <a href="/">Home</a>
+          {{ privileged_nav }}
+          <a href="/about">About</a>
+        </nav>
+        {{ user_nav }}
+      </div>
+    </header>
+
+    <section class="dashboard-hero">
+      <h1>Analytics Dashboard</h1>
+      <p>Revenue, pipeline, and operations overview — restricted to employee {{ privileged_note }}.</p>
+    </section>
+
+    <div class="kpi-row">
+      <div class="kpi-card">
+        <div class="label">Total Revenue</div>
+        <div class="value">$2.4M</div>
+        <div class="delta up">↑ 12.4% vs last month</div>
+      </div>
+      <div class="kpi-card">
+        <div class="label">Active Jobs</div>
+        <div class="value">38</div>
+        <div class="delta up">↑ 3 new this week</div>
+      </div>
+      <div class="kpi-card">
+        <div class="label">Success Rate</div>
+        <div class="value" style="color:var(--ok)">96.2%</div>
+        <div class="delta up">↑ 1.1%</div>
+      </div>
+      <div class="kpi-card">
+        <div class="label">Failed Runs</div>
+        <div class="value" style="color:var(--warn)">7</div>
+        <div class="delta down">↓ 2 from yesterday</div>
+      </div>
+    </div>
+
+    <div class="chart-grid">
+      <div class="chart-panel wide">
+        <h3>Revenue Trend</h3>
+        <p class="chart-hint">Line chart — monthly revenue over time</p>
+        <div class="chart-wrap"><canvas id="chart-line"></canvas></div>
+      </div>
+
+      <div class="chart-panel">
+        <h3>Monthly Sales</h3>
+        <p class="chart-hint">Bar chart — units sold by month</p>
+        <div class="chart-wrap"><canvas id="chart-bar"></canvas></div>
+      </div>
+
+      <div class="chart-panel">
+        <h3>Category Mix</h3>
+        <p class="chart-hint">Pie chart — revenue by category</p>
+        <div class="chart-wrap"><canvas id="chart-pie"></canvas></div>
+      </div>
+
+      <div class="chart-panel">
+        <h3>Job Status</h3>
+        <p class="chart-hint">Doughnut chart — run outcomes</p>
+        <div class="chart-wrap"><canvas id="chart-doughnut"></canvas></div>
+      </div>
+
+      <div class="chart-panel">
+        <h3>Pipeline Volume</h3>
+        <p class="chart-hint">Area chart — daily ingest volume</p>
+        <div class="chart-wrap"><canvas id="chart-area"></canvas></div>
+      </div>
+
+      <div class="chart-panel wide">
+        <h3>Top Products</h3>
+        <p class="chart-hint">Horizontal bar chart — revenue by product</p>
+        <div class="chart-wrap"><canvas id="chart-hbar"></canvas></div>
+      </div>
+    </div>
+
+    <footer class="footer">
+      <a href="/">← Back to home</a>
+    </footer>
+  </div>
+  <script src="/static/js/dashboard.js"></script>
+</body>
+</html>
